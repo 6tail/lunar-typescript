@@ -156,4 +156,15 @@ describe('Solar', () => {
         assert.strictEqual(solar.nextMonth(6).toYmd(), '2024-02-29');
     });
 
+    it('23', () => {
+        assert.throws(() => Solar.fromYmd(2023, 2, 29), /only 28 days in solar year 2023 month 2/);
+        assert.throws(() => Solar.fromYmd(2023, 2, 30), /only 28 days in solar year 2023 month 2/);
+        assert.throws(() => Solar.fromYmd(2023, 4, 31), /only 30 days in solar year 2023 month 4/);
+    });
+
+    it('24', () => {
+        assert.strictEqual(Solar.fromYmd(2024, 2, 29).toYmd(), '2024-02-29');
+        assert.strictEqual(Solar.fromYmd(1582, 10, 31).toYmd(), '1582-10-31');
+    });
+
 });
