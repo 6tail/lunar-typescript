@@ -169,6 +169,12 @@ export class Solar {
         if (second < 0 || second > 59) {
             throw new Error(`wrong second ${second}`);
         }
+        if (1582 !== year || 10 !== month){
+            const days: number = SolarUtil.getDaysOfMonth(year, month);
+            if (day > days) {
+                throw new Error(`only ${days} days in solar year ${year} month ${month}`);
+            }
+        }
         this._year = year;
         this._month = month;
         this._day = day;

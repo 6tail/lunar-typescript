@@ -217,7 +217,11 @@ export class SolarUtil {
     }
 
     static getWeeksOfMonth(year: number, month: number, start: number): number {
-        return Math.ceil((SolarUtil.getDaysOfMonth(year, month) + Solar.fromYmd(year, month, 1).getWeek() - start) / 7);
+        let offset: number = Solar.fromYmd(year, month, 1).getWeek() - start;
+        if (offset < 0) {
+            offset += 7;
+        }
+        return Math.ceil((SolarUtil.getDaysOfMonth(year, month) + offset) / 7);
     }
 
     static getDaysBetween(ay: number, am: number, ad: number, by: number, bm: number, bd: number): number {
