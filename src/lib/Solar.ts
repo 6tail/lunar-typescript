@@ -160,6 +160,12 @@ export class Solar {
         if (day < 1 || day > 31) {
             throw new Error(`wrong day ${day}`);
         }
+        if (1582 !== year || 10 !== month) {
+            const days = SolarUtil.getDaysOfMonth(year, month);
+            if (day > days) {
+                throw new Error(`only ${days} days in solar year ${year} month ${month}`);
+            }
+        }
         if (hour < 0 || hour > 23) {
             throw new Error(`wrong hour ${hour}`);
         }
