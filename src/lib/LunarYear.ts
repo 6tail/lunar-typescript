@@ -317,7 +317,7 @@ export class LunarYear {
 
     getNineStar(): NineStar {
         const index = LunarUtil.getJiaZiIndex(this.getGanZhi()) + 1;
-        const yuan = (Math.floor(this._year + 2696) / 60) % 3;
+        const yuan = Math.floor((this._year + 2696) / 60) % 3;
         let offset = (62 + yuan * 3 - index) % 9;
         if (0 == offset) {
             offset = 9;
