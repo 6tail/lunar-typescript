@@ -41,4 +41,11 @@ describe('LunarYear', () => {
         assert.strictEqual(year.getDayCount(), 384);
     });
 
+    it('九星', () => {
+        assert.strictEqual(LunarYear.fromYear(1985).getNineStar().toString(), '六白金开阳');
+        assert.strictEqual(LunarYear.fromYear(2022).getNineStar().toString(), '五黄土玉衡');
+        assert.strictEqual(LunarYear.fromYear(2024).getNineStar().toString(), '三碧木天玑');
+        assert.strictEqual(LunarYear.fromYear(2033).getNineStar().toString(), '三碧木天玑');
+    });
+
 });
