@@ -68,3 +68,6 @@
 3. 修复：LunarYear.getNineStar九星为NaN的问题。
 4. 修复：冬至后LunarTime.getNineStar顺逆错误。
 5. 优化：补充神煞翻译：三丧、鬼哭、大退、四离。
+
+## [1.9.0] - 2026-12-27
+1. 修复：Solar.fromJulianDay小时进位时日期计算错误的问题。

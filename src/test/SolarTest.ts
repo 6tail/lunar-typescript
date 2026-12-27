@@ -70,6 +70,9 @@ describe('Solar', () => {
     it('fromJulianDay()', () => {
         const solar = Solar.fromJulianDay(2459045.5);
         assert.strictEqual(solar.toYmdHms(), '2020-07-15 00:00:00');
+        assert.strictEqual(Solar.fromJulianDay(2299160.499999).toYmdHms(), '1582-10-15 00:00:00');
+        assert.strictEqual(Solar.fromJulianDay(2461465.499999).toYmdHms(), '2027-03-01 00:00:00');
+        assert.strictEqual(Solar.fromJulianDay(2461831.499999).toYmdHms(), '2028-03-01 00:00:00');
     });
 
     it('1', () => {

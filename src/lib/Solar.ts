@@ -41,7 +41,7 @@ export class Solar {
         d -= Math.floor(365.25 * year);
         let month = Math.floor(d / 30.601);
         d -= Math.floor(30.601 * month);
-        let day = d;
+        const day = d;
         if (month > 13) {
             month -= 13;
             year -= 4715;
@@ -69,7 +69,7 @@ export class Solar {
         }
         if (hour > 23) {
             hour -= 24;
-            day += 1;
+            return Solar.fromYmdHms(year, month, day, hour, minute, second).nextDay(1);
         }
         return Solar.fromYmdHms(year, month, day, hour, minute, second);
     }
