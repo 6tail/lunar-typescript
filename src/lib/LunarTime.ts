@@ -143,6 +143,8 @@ export class LunarTime {
         let asc = false;
         if (solarYmd >= jieQi[I18n.getMessage('jq.dongZhi')].toYmd() && solarYmd < jieQi[I18n.getMessage('jq.xiaZhi')].toYmd()) {
             asc = true;
+        } else if (solarYmd >= jieQi['DONG_ZHI'].toYmd()) {
+            asc = true;
         }
         const offset = asc ? [0, 3, 6] : [8, 5, 2];
         const start = offset[this._lunar.getDayZhiIndex() % 3];

@@ -4,6 +4,7 @@ import {LunarUtil} from './LunarUtil';
 import {HolidayUtil} from './HolidayUtil';
 import {Lunar} from './Lunar';
 import {SolarMonth} from './SolarMonth';
+import {I18n} from './I18n';
 
 export class Solar {
     static J2000: number = 2451545;
@@ -169,7 +170,7 @@ export class Solar {
         if (second < 0 || second > 59) {
             throw new Error(`wrong second ${second}`);
         }
-        if (1582 !== year || 10 !== month){
+        if (1582 !== year || 10 !== month) {
             const days: number = SolarUtil.getDaysOfMonth(year, month);
             if (day > days) {
                 throw new Error(`only ${days} days in solar year ${year} month ${month}`);
@@ -302,11 +303,17 @@ export class Solar {
         if (this._month === 5 && this._day === 1) {
             return 3;
         }
+        if (this._year >= 2025 && this._month === 5 && this._day === 2) {
+            return 3;
+        }
         // 国庆
         if (this._month === 10 && this._day >= 1 && this._day <= 3) {
             return 3;
         }
         const lunar = this.getLunar();
+        if (this._year >= 2025 && Math.abs(lunar.getMonth()) === 12 && lunar.getDay() >= 29 && lunar.getYear() !== lunar.next(1).getYear()) {
+            return 3;
+        }
         // 春节
         if (lunar.getMonth() === 1 && lunar.getDay() >= 1 && lunar.getDay() <= 3) {
             return 3;
@@ -320,7 +327,7 @@ export class Solar {
             return 3;
         }
         // 清明
-        if ('清明' === lunar.getJieQi()) {
+        if (I18n.getMessage('jq.qingMing') === lunar.getJieQi()) {
             return 3;
         }
         const holiday = HolidayUtil.getHoliday(this._year, this._month, this._day);

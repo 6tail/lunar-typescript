@@ -60,4 +60,15 @@ describe('运', () => {
         const yun = eightChar.getYun(0, 2);
         assert.strictEqual(yun.getStartSolar().toYmd(), '2020-03-21','起运阳历');
     });
+
+    it('test7', () => {
+        const solar = Solar.fromYmdHms(2018, 6, 11, 9, 30, 0);
+        const daYun = solar.getLunar().getEightChar().getYun(0, 2).getDaYun();
+        assert.strictEqual(daYun[0].getGanZhi(), '');
+        assert.strictEqual(daYun[0].getXun(), '');
+        assert.strictEqual(daYun[0].getXunKong(), '');
+        assert.strictEqual(daYun[1].getGanZhi(), '丁巳');
+        assert.strictEqual(daYun[1].getXun(), '甲寅');
+        assert.strictEqual(daYun[1].getXunKong(), '子丑');
+    });
 });

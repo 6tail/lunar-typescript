@@ -77,11 +77,11 @@ export class DaYun {
     }
 
     getXun(): string {
-        return LunarUtil.getXun(this.getGanZhi());
+        return this._index < 1 ? '' : LunarUtil.getXun(this.getGanZhi());
     }
 
     getXunKong(): string {
-        return LunarUtil.getXunKong(this.getGanZhi());
+        return this._index < 1 ? '' : LunarUtil.getXunKong(this.getGanZhi());
     }
 
     getLiuNian(n : number = 10): LiuNian[] {

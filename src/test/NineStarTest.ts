@@ -19,4 +19,12 @@ describe('NineStar', () => {
         assert.strictEqual(lunar.getYearNineStar().toString(), '四绿木天权');
     });
 
+    it('冬至后时辰九星顺行', () => {
+        assert.strictEqual(Solar.fromYmdHms(2024, 12, 20, 0, 0, 0).getLunar().getTime().getNineStar().toString(), '九紫火隐元');
+        assert.strictEqual(Solar.fromYmdHms(2024, 12, 21, 0, 0, 0).getLunar().getTime().getNineStar().toString(), '四绿木天权');
+        assert.strictEqual(Solar.fromYmdHms(2024, 12, 23, 0, 0, 0).getLunar().getTime().getNineStar().toString(), '一白水天枢');
+        assert.strictEqual(Solar.fromYmdHms(2024, 12, 23, 2, 0, 0).getLunar().getTime().getNineStar().toString(), '二黑土天璇');
+        assert.strictEqual(Solar.fromYmdHms(2025, 1, 1, 0, 0, 0).getLunar().getTime().getNineStar().toString(), '一白水天枢');
+    });
+
 });

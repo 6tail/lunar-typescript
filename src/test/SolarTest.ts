@@ -1,4 +1,4 @@
-import {Solar, SolarUtil} from '../lib';
+import {I18n, Solar, SolarUtil} from '../lib';
 import * as assert from 'assert';
 
 describe('Solar', () => {
@@ -154,6 +154,27 @@ describe('Solar', () => {
     it('22', () => {
         const solar = Solar.fromYmd(2023, 8, 31);
         assert.strictEqual(solar.nextMonth(6).toYmd(), '2024-02-29');
+    });
+
+    it('23', () => {
+        assert.strictEqual(Solar.fromYmd(2025, 1, 28).getSalaryRate(), 3);
+        assert.strictEqual(Solar.fromYmd(2026, 2, 16).getSalaryRate(), 3);
+        assert.strictEqual(Solar.fromYmd(2025, 5, 2).getSalaryRate(), 3);
+        assert.strictEqual(Solar.fromYmd(2026, 5, 2).getSalaryRate(), 3);
+        assert.strictEqual(Solar.fromYmd(2026, 2, 15).getSalaryRate(), 2);
+        assert.strictEqual(Solar.fromYmd(2026, 2, 20).getSalaryRate(), 2);
+        assert.strictEqual(Solar.fromYmd(2026, 5, 3).getSalaryRate(), 2);
+        assert.strictEqual(Solar.fromYmd(2024, 2, 9).getSalaryRate(), 1);
+        assert.strictEqual(Solar.fromYmd(2024, 5, 2).getSalaryRate(), 2);
+    });
+
+    it('24', () => {
+        I18n.setLanguage('en');
+        try {
+            assert.strictEqual(Solar.fromYmd(2026, 4, 5).getSalaryRate(), 3);
+        } finally {
+            I18n.setLanguage('chs');
+        }
     });
 
 });
