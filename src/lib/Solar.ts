@@ -133,12 +133,17 @@ export class Solar {
                         }
                         // 验证一下
                         let solar = Solar.fromYmdHms(solarTime.getYear(), solarTime.getMonth(), solarTime.getDay(), hour, mi, s);
-                        if (d === 30) {
+                        let lunar = solar.getLunar();
+                        let dgz = (2 === sect) ? lunar.getDayInGanZhiExact2() : lunar.getDayInGanZhiExact();
+                        let matched = lunar.getYearInGanZhiExact() === yearGanZhi && lunar.getMonthInGanZhiExact() === monthGanZhi && dgz === dayGanZhi && lunar.getTimeInGanZhi() === timeGanZhi;
+                        if (!matched && d >= 29) {
+                            // 下一节令当天(两节令相隔29至32天)，整点可能已过节令，往前推1小时再验证
                             solar = solar.nextHour(-1);
+                            lunar = solar.getLunar();
+                            dgz = (2 === sect) ? lunar.getDayInGanZhiExact2() : lunar.getDayInGanZhiExact();
+                            matched = lunar.getYearInGanZhiExact() === yearGanZhi && lunar.getMonthInGanZhiExact() === monthGanZhi && dgz === dayGanZhi && lunar.getTimeInGanZhi() === timeGanZhi;
                         }
-                        const lunar = solar.getLunar();
-                        const dgz = (2 === sect) ? lunar.getDayInGanZhiExact2() : lunar.getDayInGanZhiExact();
-                        if (lunar.getYearInGanZhiExact() === yearGanZhi && lunar.getMonthInGanZhiExact() === monthGanZhi && dgz === dayGanZhi && lunar.getTimeInGanZhi() === timeGanZhi) {
+                        if (matched) {
                             l.push(solar);
                         }
                     });

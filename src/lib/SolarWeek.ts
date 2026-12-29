@@ -44,7 +44,11 @@ export class SolarWeek {
         if(offset < 0) {
             offset += 7;
         }
-        return Math.ceil((this._day + offset) / 7);
+        let day = this._day;
+        if (1582 === this._year && 10 === this._month && day >= 15) {
+            day -= 10;
+        }
+        return Math.ceil((day + offset) / 7);
     }
 
     getIndexInYear(): number {
@@ -87,7 +91,8 @@ export class SolarWeek {
                             week = SolarWeek.fromYmd(lastDay.getYear(), lastDay.getMonth(), lastDay.getDay(), start);
                             weekMonth = week.getMonth();
                         } else {
-                            solar = Solar.fromYmd(week.getYear(), week.getMonth(), SolarUtil.getDaysOfMonth(week.getYear(), week.getMonth()));
+                            const days = SolarUtil.getDaysOfMonth(week.getYear(), week.getMonth());
+                            solar = Solar.fromYmd(week.getYear(), week.getMonth(), 1).next(days - 1);
                             week = SolarWeek.fromYmd(solar.getYear(), solar.getMonth(), solar.getDay(), start);
                         }
                     }

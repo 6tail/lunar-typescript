@@ -94,4 +94,12 @@ describe('SolarWeek', () => {
         assert.strictEqual(Solar.fromYmdHms(2021, 9, 15, 23, 59, 59).getWeek(), 3);
     });
 
+    it('1582年10月的周序号按实际天数计算', () => {
+        for (let start = 0; start < 7; start++) {
+            const last = SolarWeek.fromYmd(1582, 10, 31, start);
+            assert.strictEqual(last.getIndex(), SolarUtil.getWeeksOfMonth(1582, 10, start));
+            assert.strictEqual(SolarWeek.fromYmd(1582, 11, 1, start).next(-1, true).toString(), last.toString());
+        }
+    });
+
 });

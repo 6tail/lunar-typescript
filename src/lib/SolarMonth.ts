@@ -57,13 +57,9 @@ export class SolarMonth {
     getWeeks(start: number): SolarWeek[] {
         const l: SolarWeek[] = [];
         let week = SolarWeek.fromYmd(this._year, this._month, 1, start);
-        while (true) {
+        while (week.getYear() === this._year && week.getMonth() === this._month) {
             l.push(week);
-            week = week.next(1, false);
-            const firstDay = week.getFirstDay();
-            if (firstDay.getYear() > this._year || firstDay.getMonth() > this._month) {
-                break;
-            }
+            week = week.next(1, true);
         }
         return l;
     }

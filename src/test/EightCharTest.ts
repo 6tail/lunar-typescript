@@ -284,4 +284,15 @@ describe('EightChar', () => {
         })
         assert.deepStrictEqual(timeList, ['1812-02-18 16:00:00', '1992-03-05 15:00:00']);
     });
+
+    it('26', () => {
+        const convert = (ganZhi: string, sect: number): string[] => {
+            const parts = ganZhi.split(' ');
+            return Solar.fromBaZi(parts[0], parts[1], parts[2], parts[3], sect, 2000).map(solar => solar.toYmdHms());
+        };
+        assert.deepStrictEqual(convert('乙未 戊寅 辛巳 戊子', 2), ['2015-03-06 00:00:00']);
+        assert.deepStrictEqual(convert('乙未 庚辰 壬午 壬寅', 1), ['2015-05-06 03:00:00']);
+        assert.deepStrictEqual(convert('乙未 庚辰 壬午 壬寅', 2), ['2015-05-06 03:00:00']);
+        assert.deepStrictEqual(convert('乙未 辛巳 壬午 壬寅', 2), ['2015-05-06 04:00:00']);
+    });
 });
