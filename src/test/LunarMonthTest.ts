@@ -1,4 +1,4 @@
-import {LunarMonth} from '../lib';
+import {I18n, LunarMonth} from '../lib';
 import * as assert from 'assert';
 
 describe('LunarMonth', () => {
@@ -37,6 +37,17 @@ describe('LunarMonth', () => {
         const month = LunarMonth.fromYm(2022, 1)!;
         assert.strictEqual(month.getIndex(), 1);
         assert.strictEqual(month.getGanZhi(), '壬寅');
+    });
+
+    it('切换语言后的太岁方位', () => {
+        const positions = () => [1, 3, 4].map(m => LunarMonth.fromYm(2023, m)!).map(month => month.getPositionTaiSui() + ' ' + month.getPositionTaiSuiDesc());
+        assert.deepStrictEqual(positions(), ['艮 东北', '坤 西南', '巽 东南']);
+        try {
+            I18n.setLanguage('en');
+            assert.deepStrictEqual(positions(), ['Gen Northeast', 'Kun Southwest', 'Xun Southeast']);
+        } finally {
+            I18n.setLanguage('chs');
+        }
     });
 
 });

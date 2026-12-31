@@ -2,6 +2,7 @@ import {LunarUtil} from './LunarUtil';
 import {LunarYear} from './LunarYear';
 import {Solar} from './Solar';
 import {NineStar} from './NineStar';
+import {I18n} from './I18n';
 
 export class LunarMonth {
 
@@ -116,15 +117,15 @@ export class LunarMonth {
             case 1:
             case 5:
             case 9:
-                return '艮';
+                return I18n.getMessage('bg.gen');
             case 3:
             case 7:
             case 11:
-                return '坤';
+                return I18n.getMessage('bg.kun');
             case 4:
             case 8:
             case 12:
-                return '巽';
+                return I18n.getMessage('bg.xun');
         }
         return LunarUtil.POSITION_GAN[Solar.fromJulianDay(this.getFirstJulianDay()).getLunar().getMonthGanIndex()];
     }
