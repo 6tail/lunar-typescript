@@ -205,7 +205,7 @@ export class SolarUtil {
             days += SolarUtil.getDaysOfMonth(year, i);
         }
         let d = day;
-        if (1582 === year && 10 === month && day >= 15) {
+        if (1582 === year && 10 === month) {
             if (day >= 15) {
                 d -= 10;
             } else if (day > 4) {
