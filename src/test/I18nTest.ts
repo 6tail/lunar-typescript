@@ -55,4 +55,19 @@ describe('i18n', () => {
         }
     });
 
+    it('纳音英文', () => {
+        I18n.setLanguage('en');
+        const eightChar = Solar.fromYmdHms(1990, 7, 15, 10, 0, 0).getLunar().getEightChar();
+        const names = [eightChar.getYearNaYin(), eightChar.getMonthNaYin(), eightChar.getDayNaYin(), eightChar.getTimeNaYin()];
+        const all = new Set<string>();
+        for (let i = 0; i < 60; i++) {
+            all.add(Solar.fromYmd(1990, 7, 15).next(i).getLunar().getDayNaYin());
+        }
+        I18n.setLanguage('chs');
+
+        assert.deepStrictEqual(names, ['Roadside Earth', 'Willow Wood', 'Wax Metal', 'Flows']);
+        assert.strictEqual(all.size, 30);
+        assert.deepStrictEqual(Array.from(all).filter((s) => !/^[A-Z][a-z]+ [A-Z][a-z]+$/.test(s)), ['Flows']);
+    });
+
 });
