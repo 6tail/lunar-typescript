@@ -70,4 +70,18 @@ describe('节假日', () => {
         assert.deepStrictEqual(days, ['2023-12-30', '2023-12-31', '2024-01-01']);
     });
 
+    it('2012年调休', () => {
+        // 国办发明电〔2011〕45号：4月28日、9月29日上班，5月2日、10月8日为普通工作日
+        assert.strictEqual(HolidayUtil.getHoliday(2012, 5, 2), null);
+        assert.strictEqual(HolidayUtil.getHoliday(2012, 10, 8), null);
+        assert.strictEqual(HolidayUtil.getHoliday(2012, 4, 28)?.isWork(), true);
+        assert.strictEqual(HolidayUtil.getHoliday(2012, 9, 29)?.isWork(), true);
+    });
+
+    it('2013年调休', () => {
+        // 国办发明电〔2012〕33号：4月7日、9月29日、10月12日上班
+        const workdays = (target: string) => HolidayUtil.getHolidaysByTarget(target).filter(holiday => holiday.isWork()).map(holiday => holiday.getDay());
+        assert.deepStrictEqual(workdays('2013-04-04'), ['2013-04-07']);
+        assert.deepStrictEqual(workdays('2013-10-01'), ['2013-09-29', '2013-10-12']);
+    });
 });
