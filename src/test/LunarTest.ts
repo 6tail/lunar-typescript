@@ -672,4 +672,16 @@ describe('Lunar', () => {
         assert.deepStrictEqual(lunar.getDayXiongSha().toString(), '河魁,死神,天吏,致死,往亡');
     });
 
+    it('二十八宿的动物', () => {
+        const animals: { [key: string]: string } = {};
+        for (let i = 0; i < 28; i++) {
+            const lunar = Solar.fromYmd(2020, 1, 1).next(i).getLunar();
+            animals[lunar.getXiu()] = lunar.getZheng() + lunar.getAnimal();
+        }
+        assert.strictEqual(animals['胃'], '土雉');
+        assert.strictEqual(animals['壁'], '水貐');
+        assert.strictEqual(animals['室'], '火猪');
+        assert.strictEqual(new Set(Object.values(animals)).size, 28);
+    });
+
 });
